@@ -205,7 +205,9 @@ def main(argv: list[str]) -> int:
     api_key = FIXTURE_KEY
     dump = "--dump-message" in argv
     if "--key" in argv:
-        api_key = argv[argv.index("--key") + 1]
+        index = argv.index("--key")
+        api_key = argv[index + 1]
+        args = [a for a in argv if not a.startswith("--") and a != api_key]
 
     if "--stdin" in argv:
         bodies = [("<stdin>", sys.stdin.buffer.read())]
