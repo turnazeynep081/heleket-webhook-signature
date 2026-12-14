@@ -68,6 +68,10 @@ Provenance and how each body was built: [fixtures/README.md](fixtures/README.md)
 
 No network call, no replay protection, no dedupe, no key rotation — a valid old body stays valid. Signature verification is the first gate only; delivery ordering and the duplicate-event problem are separate (see the duplicate-webhooks repository below).
 
+## Heleket webhook duplicate events — replay harness
+
+The companion repository [webhook-replay-harness](https://github.com/turnazeynep081/webhook-replay-harness) feeds a recorded delivery stream through a small in-process handler and prints the ledger: a re-sent delivery is recorded and ignored, and the order fulfils exactly once.
+
 ## Related
 
 - [heleket-invoice-archive](https://github.com/turnazeynep081/heleket-invoice-archive) — the exported webhook dataset these six bodies were taken from, with the offline replay.
